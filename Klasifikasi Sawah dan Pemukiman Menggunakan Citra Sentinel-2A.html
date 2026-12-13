@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -55,7 +55,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -64,6 +64,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Catatan Tahapan Pengerjaan Project: Sistem Deteksi Suara Kebocoran Gas/Pipa Berbasis Random Forest dengan Noise Reduction dan Klasifikasi Multikelas" href="UAS-Catatan_Tahapan_Project_Deteksi_Suara_Kebocoran_Gas%20Fixx.html" />
     <link rel="prev" title="Pengolahan Data Polutan CO, CH₄, NO₂, dan SO₂ di Daerah Guluk-guluk Sumenep Menggunakan Imputasi Polinomial dan Ekstraksi Fitur TSFEL" href="Pengolahan%20Data%20Polutan%20CO%2C%20CH%E2%82%84%2C%20NO%E2%82%82%2C%20dan%20SO%E2%82%82%20di%20Daerah%20Guluk-guluk%20Sumenep%20Menggunakan%20Imputasi%20Polinomial%20dan%20Ekstraksi%20Fitur%20TSFEL.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -224,6 +225,8 @@
 <li class="toctree-l1"><a class="reference internal" href="ANALISIS%20KUALITAS%20UDARA%20MENGGUNAKAN%20TSFEL%2C%20PCA%2C%20DAN%20K-MEANS%20CLUSTERING.html">ANALISIS KUALITAS UDARA MENGGUNAKAN TSFEL, PCA, DAN K-MEANS CLUSTERING</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Pengolahan%20Data%20Polutan%20CO%2C%20CH%E2%82%84%2C%20NO%E2%82%82%2C%20dan%20SO%E2%82%82%20di%20Daerah%20Guluk-guluk%20Sumenep%20Menggunakan%20Imputasi%20Polinomial%20dan%20Ekstraksi%20Fitur%20TSFEL.html">Pengolahan Data Polutan CO, CH₄, NO₂, dan SO₂ di Daerah Guluk-guluk Sumenep Menggunakan Imputasi Polinomial dan Ekstraksi Fitur TSFEL</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Klasifikasi Sawah dan Pemukiman Menggunakan Citra Sentinel-2A</a></li>
+<li class="toctree-l1"><a class="reference internal" href="UAS-Catatan_Tahapan_Project_Deteksi_Suara_Kebocoran_Gas%20Fixx.html">Catatan Tahapan Pengerjaan Project: Sistem Deteksi Suara Kebocoran Gas/Pipa Berbasis Random Forest dengan Noise Reduction dan Klasifikasi Multikelas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="UAS-Pemetaan%20%26%20Klasifikasi%20Tutupan%20Lahan%20Provinsi%20Jawa%20Timur.html">Pemetaan &amp; Klasifikasi Tutupan Lahan Provinsi Jawa Timur Menggunakan Citra Satelit Sentinel-2A dan Random Forest</a></li>
 </ul>
 
     </div>
@@ -475,7 +478,7 @@
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
 
-<span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="s2">&quot;/content/Titik_Area.geojson&quot;</span><span class="p">)</span>
+<span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="s2">"/content/Titik_Area.geojson"</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">gdf</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">gdf</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -483,10 +486,10 @@
 </pre></div>
 </div>
 <p>Data kemudian difilter sehingga hanya menyisakan dua kelas yang digunakan dalam penelitian, yaitu sawah dan permukiman.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gdf</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">&quot;sawah&quot;</span><span class="p">,</span> <span class="s2">&quot;permukiman&quot;</span><span class="p">])]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gdf</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="n">gdf</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"sawah"</span><span class="p">,</span> <span class="s2">"permukiman"</span><span class="p">])]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Jumlah data:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">gdf</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah data:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">gdf</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gdf</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
 </pre></div>
 </div>
 <p><img alt="image alt" src="_images/area.png" />
@@ -500,7 +503,7 @@ Hasilnya terdapat 100 data, terdiri dari:</p>
 <h2>Tahap 2 — Membuat Titik Sampel dan GeoJSON Point<a class="headerlink" href="#tahap-2-membuat-titik-sampel-dan-geojson-point" title="Link to this heading">#</a></h2>
 <p>Data awal berupa polygon diubah menjadi titik menggunakan representative_point().
 Metode ini menghasilkan titik yang berada di dalam masing-masing polygon.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gdf</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">gdf</span><span class="o">.</span><span class="n">geom_type</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
 </pre></div>
@@ -508,11 +511,11 @@ Metode ini menghasilkan titik yang berada di dalam masing-masing polygon.</p>
 <p>Hasilnya seluruh geometri menjadi 100 Point.
 Selanjutnya titik disimpan dalam format GeoJSON.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gdf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
-    <span class="s2">&quot;/content/Titik_Area_Point.geojson&quot;</span><span class="p">,</span>
-    <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;GeoJSON&quot;</span>
+    <span class="s2">"/content/Titik_Area_Point.geojson"</span><span class="p">,</span>
+    <span class="n">driver</span><span class="o">=</span><span class="s2">"GeoJSON"</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Berhasil disimpan!&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Berhasil disimpan!"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>File hasil:
@@ -520,7 +523,7 @@ Selanjutnya titik disimpan dalam format GeoJSON.</p>
 File tersebut kemudian dapat diunduh dari Google Colab.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">files</span>
 
-<span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">&quot;/content/Titik_Area_Point.geojson&quot;</span><span class="p">)</span>
+<span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">"/content/Titik_Area_Point.geojson"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -587,9 +590,9 @@ AOI dibuat dalam bentuk polygon berdasarkan koordinat yang telah ditentukan.</p>
 <span class="n">aoi_polygon</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">(</span><span class="n">aoi_coords</span><span class="p">)</span>
 
 <span class="n">aoi</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
-    <span class="p">{</span><span class="s2">&quot;nama&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;AOI Penelitian&quot;</span><span class="p">]},</span>
+    <span class="p">{</span><span class="s2">"nama"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"AOI Penelitian"</span><span class="p">]},</span>
     <span class="n">geometry</span><span class="o">=</span><span class="p">[</span><span class="n">aoi_polygon</span><span class="p">],</span>
-    <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span>
+    <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span>
 <span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">aoi</span><span class="p">)</span>
@@ -598,10 +601,10 @@ AOI dibuat dalam bentuk polygon berdasarkan koordinat yang telah ditentukan.</p>
 </section>
 <section id="tahap-4-pemeriksaan-100-titik">
 <h2>Tahap 4 — Pemeriksaan 100 Titik<a class="headerlink" href="#tahap-4-pemeriksaan-100-titik" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">titik</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="s2">&quot;/content/Titik_Area_Point.geojson&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">titik</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="s2">"/content/Titik_Area_Point.geojson"</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Jumlah titik:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">titik</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">titik</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah titik:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">titik</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">titik</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
 </pre></div>
 </div>
 <p>Hasilnya:</p>
@@ -633,32 +636,32 @@ AOI ditampilkan sebagai polygon dan titik sampel ditampilkan berdasarkan kelas.<
 
 <span class="n">folium</span><span class="o">.</span><span class="n">GeoJson</span><span class="p">(</span>
     <span class="n">aoi</span><span class="p">,</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;AOI Penelitian&quot;</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"AOI Penelitian"</span><span class="p">,</span>
     <span class="n">style_function</span><span class="o">=</span><span class="k">lambda</span> <span class="n">feature</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="s2">&quot;blue&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
-        <span class="s2">&quot;fillColor&quot;</span><span class="p">:</span> <span class="s2">&quot;blue&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;fillOpacity&quot;</span><span class="p">:</span> <span class="mf">0.10</span>
+        <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"blue"</span><span class="p">,</span>
+        <span class="s2">"weight"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="s2">"fillColor"</span><span class="p">:</span> <span class="s2">"blue"</span><span class="p">,</span>
+        <span class="s2">"fillOpacity"</span><span class="p">:</span> <span class="mf">0.10</span>
     <span class="p">},</span>
-    <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;AOI Penelitian&quot;</span>
+    <span class="n">tooltip</span><span class="o">=</span><span class="s2">"AOI Penelitian"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">titik</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
 
-    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;sawah&quot;</span><span class="p">:</span>
-        <span class="n">warna</span> <span class="o">=</span> <span class="s2">&quot;green&quot;</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"sawah"</span><span class="p">:</span>
+        <span class="n">warna</span> <span class="o">=</span> <span class="s2">"green"</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">warna</span> <span class="o">=</span> <span class="s2">&quot;red&quot;</span>
+        <span class="n">warna</span> <span class="o">=</span> <span class="s2">"red"</span>
 
     <span class="n">folium</span><span class="o">.</span><span class="n">Marker</span><span class="p">(</span>
         <span class="n">location</span><span class="o">=</span><span class="p">[</span>
             <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">y</span><span class="p">,</span>
             <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">x</span>
         <span class="p">],</span>
-        <span class="n">popup</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;ID: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;ID&quot;</span><span class="p">]</span><span class="si">}</span><span class="s1">&lt;br&gt;Area: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="n">popup</span><span class="o">=</span><span class="sa">f</span><span class="s1">'ID: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">]</span><span class="si">}</span><span class="s1">&lt;br&gt;Area: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
         <span class="n">icon</span><span class="o">=</span><span class="n">folium</span><span class="o">.</span><span class="n">Icon</span><span class="p">(</span>
             <span class="n">color</span><span class="o">=</span><span class="n">warna</span><span class="p">,</span>
-            <span class="n">icon</span><span class="o">=</span><span class="s2">&quot;info-sign&quot;</span>
+            <span class="n">icon</span><span class="o">=</span><span class="s2">"info-sign"</span>
         <span class="p">)</span>
     <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
 
@@ -686,18 +689,18 @@ File TIF diunggah ke Google Colab.
 
 <span class="n">tif_file</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">uploaded</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">&quot;.tif&quot;</span><span class="p">,</span> <span class="s2">&quot;.tiff&quot;</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">".tif"</span><span class="p">,</span> <span class="s2">".tiff"</span><span class="p">))</span>
 <span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;File TIF:&quot;</span><span class="p">,</span> <span class="n">tif_file</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"File TIF:"</span><span class="p">,</span> <span class="n">tif_file</span><span class="p">)</span>
 
 <span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">tif_file</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Jumlah band :&quot;</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Lebar       :&quot;</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tinggi      :&quot;</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;CRS         :&quot;</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Resolusi    :&quot;</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">res</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bounds      :&quot;</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah band :"</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Lebar       :"</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Tinggi      :"</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"CRS         :"</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Resolusi    :"</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">res</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Bounds      :"</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -736,15 +739,15 @@ File TIF diunggah ke Google Colab.
 
 <span class="n">zip_file</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">uploaded</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.zip&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".zip"</span><span class="p">)</span>
 <span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
-<span class="n">extract_folder</span> <span class="o">=</span> <span class="s2">&quot;/content/citra_sentinel&quot;</span>
+<span class="n">extract_folder</span> <span class="o">=</span> <span class="s2">"/content/citra_sentinel"</span>
 
-<span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">zip_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
+<span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">zip_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
     <span class="n">zip_ref</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">extract_folder</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Isi file:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Isi file:"</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files_</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">extract_folder</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">files_</span><span class="p">:</span>
@@ -759,20 +762,20 @@ File TIF diunggah ke Google Colab.
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="n">titik</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span>
-    <span class="s2">&quot;/content/Titik_Area_Point.geojson&quot;</span>
+    <span class="s2">"/content/Titik_Area_Point.geojson"</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Jumlah titik:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">titik</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;CRS titik:&quot;</span><span class="p">,</span> <span class="n">titik</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah titik:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">titik</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CRS titik:"</span><span class="p">,</span> <span class="n">titik</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
 
 <span class="n">band_files</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;B02&quot;</span><span class="p">:</span> <span class="s2">&quot;/content/citra_sentinel/B02_(Raw).tiff&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;B03&quot;</span><span class="p">:</span> <span class="s2">&quot;/content/citra_sentinel/B03_(Raw).tiff&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;B04&quot;</span><span class="p">:</span> <span class="s2">&quot;/content/citra_sentinel/B04_(Raw).tiff&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;B08&quot;</span><span class="p">:</span> <span class="s2">&quot;/content/citra_sentinel/B08_(Raw).tiff&quot;</span>
+    <span class="s2">"B02"</span><span class="p">:</span> <span class="s2">"/content/citra_sentinel/B02_(Raw).tiff"</span><span class="p">,</span>
+    <span class="s2">"B03"</span><span class="p">:</span> <span class="s2">"/content/citra_sentinel/B03_(Raw).tiff"</span><span class="p">,</span>
+    <span class="s2">"B04"</span><span class="p">:</span> <span class="s2">"/content/citra_sentinel/B04_(Raw).tiff"</span><span class="p">,</span>
+    <span class="s2">"B08"</span><span class="p">:</span> <span class="s2">"/content/citra_sentinel/B08_(Raw).tiff"</span>
 <span class="p">}</span>
 
-<span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">band_files</span><span class="p">[</span><span class="s2">&quot;B02&quot;</span><span class="p">])</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
+<span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">band_files</span><span class="p">[</span><span class="s2">"B02"</span><span class="p">])</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
     <span class="n">titik</span> <span class="o">=</span> <span class="n">titik</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">nama_band</span><span class="p">,</span> <span class="n">file_tif</span> <span class="ow">in</span> <span class="n">band_files</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -792,7 +795,7 @@ File TIF diunggah ke Google Colab.
         <span class="n">titik</span><span class="p">[</span><span class="n">nama_band</span><span class="p">]</span> <span class="o">=</span> <span class="n">nilai</span>
 
 <span class="n">hasil</span> <span class="o">=</span> <span class="n">titik</span><span class="p">[</span>
-    <span class="p">[</span><span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;area&quot;</span><span class="p">,</span> <span class="s2">&quot;B02&quot;</span><span class="p">,</span> <span class="s2">&quot;B03&quot;</span><span class="p">,</span> <span class="s2">&quot;B04&quot;</span><span class="p">,</span> <span class="s2">&quot;B08&quot;</span><span class="p">]</span>
+    <span class="p">[</span><span class="s2">"ID"</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">,</span> <span class="s2">"B02"</span><span class="p">,</span> <span class="s2">"B03"</span><span class="p">,</span> <span class="s2">"B04"</span><span class="p">,</span> <span class="s2">"B08"</span><span class="p">]</span>
 <span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">hasil</span><span class="p">)</span>
@@ -816,12 +819,12 @@ File TIF diunggah ke Google Colab.
 <h2>Tahap 9 — Menyimpan Dataset Hasil Ekstraksi<a class="headerlink" href="#tahap-9-menyimpan-dataset-hasil-ekstraksi" title="Link to this heading">#</a></h2>
 <p>Hasil ekstraksi disimpan dalam format CSV.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hasil</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
-    <span class="s2">&quot;/content/hasil_ekstraksi_sentinel.csv&quot;</span><span class="p">,</span>
+    <span class="s2">"/content/hasil_ekstraksi_sentinel.csv"</span><span class="p">,</span>
     <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;File berhasil disimpan:&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;/content/hasil_ekstraksi_sentinel.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"File berhasil disimpan:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"/content/hasil_ekstraksi_sentinel.csv"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>File hasil:
@@ -834,10 +837,10 @@ File tersebut berisi nilai B02, B03, B04, dan B08 untuk seluruh 100 titik.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
 
 <span class="n">X</span> <span class="o">=</span> <span class="n">hasil</span><span class="p">[</span>
-    <span class="p">[</span><span class="s2">&quot;B02&quot;</span><span class="p">,</span> <span class="s2">&quot;B03&quot;</span><span class="p">,</span> <span class="s2">&quot;B04&quot;</span><span class="p">,</span> <span class="s2">&quot;B08&quot;</span><span class="p">]</span>
+    <span class="p">[</span><span class="s2">"B02"</span><span class="p">,</span> <span class="s2">"B03"</span><span class="p">,</span> <span class="s2">"B04"</span><span class="p">,</span> <span class="s2">"B08"</span><span class="p">]</span>
 <span class="p">]</span>
 
-<span class="n">y</span> <span class="o">=</span> <span class="n">hasil</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">hasil</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span>
 
 <span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
     <span class="n">X</span><span class="p">,</span>
@@ -847,8 +850,8 @@ File tersebut berisi nilai B02, B03, B04, dan B08 untuk seluruh 100 titik.</p>
     <span class="n">stratify</span><span class="o">=</span><span class="n">y</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data training :&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data testing  :&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_test</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Data training :"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Data testing  :"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_test</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>Data dibagi menjadi:</p>
@@ -882,9 +885,9 @@ Parameter stratify=y digunakan untuk mempertahankan proporsi kelas sawah dan pem
     <span class="n">y_pred</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Akurasi:&quot;</span><span class="p">,</span> <span class="n">akurasi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Akurasi:"</span><span class="p">,</span> <span class="n">akurasi</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Classification Report:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Classification Report:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span>
     <span class="n">classification_report</span><span class="p">(</span>
         <span class="n">y_test</span><span class="p">,</span>
@@ -892,7 +895,7 @@ Parameter stratify=y digunakan untuk mempertahankan proporsi kelas sawah dan pem
     <span class="p">)</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Confusion Matrix:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Confusion Matrix:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span>
     <span class="n">confusion_matrix</span><span class="p">(</span>
         <span class="n">y_test</span><span class="p">,</span>
@@ -906,14 +909,14 @@ Parameter stratify=y digunakan untuk mempertahankan proporsi kelas sawah dan pem
 <section id="tahap-12-prediksi-seluruh-100-titik">
 <h2>Tahap 12 — Prediksi Seluruh 100 Titik<a class="headerlink" href="#tahap-12-prediksi-seluruh-100-titik" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">X_semua</span> <span class="o">=</span> <span class="n">hasil</span><span class="p">[</span>
-    <span class="p">[</span><span class="s2">&quot;B02&quot;</span><span class="p">,</span> <span class="s2">&quot;B03&quot;</span><span class="p">,</span> <span class="s2">&quot;B04&quot;</span><span class="p">,</span> <span class="s2">&quot;B08&quot;</span><span class="p">]</span>
+    <span class="p">[</span><span class="s2">"B02"</span><span class="p">,</span> <span class="s2">"B03"</span><span class="p">,</span> <span class="s2">"B04"</span><span class="p">,</span> <span class="s2">"B08"</span><span class="p">]</span>
 <span class="p">]</span>
 
-<span class="n">hasil</span><span class="p">[</span><span class="s2">&quot;prediksi&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_semua</span><span class="p">)</span>
+<span class="n">hasil</span><span class="p">[</span><span class="s2">"prediksi"</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_semua</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span>
     <span class="n">hasil</span><span class="p">[</span>
-        <span class="p">[</span><span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;area&quot;</span><span class="p">,</span> <span class="s2">&quot;prediksi&quot;</span><span class="p">]</span>
+        <span class="p">[</span><span class="s2">"ID"</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">,</span> <span class="s2">"prediksi"</span><span class="p">]</span>
     <span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
@@ -941,14 +944,14 @@ Warna marker menunjukkan hasil prediksi:</p>
 <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">titik</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
 
     <span class="n">prediksi</span> <span class="o">=</span> <span class="n">hasil</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-        <span class="n">hasil</span><span class="p">[</span><span class="s2">&quot;ID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;ID&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;prediksi&quot;</span>
+        <span class="n">hasil</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">]</span> <span class="o">==</span> <span class="n">row</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">],</span>
+        <span class="s2">"prediksi"</span>
     <span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-    <span class="k">if</span> <span class="n">prediksi</span> <span class="o">==</span> <span class="s2">&quot;sawah&quot;</span><span class="p">:</span>
-        <span class="n">warna</span> <span class="o">=</span> <span class="s2">&quot;green&quot;</span>
+    <span class="k">if</span> <span class="n">prediksi</span> <span class="o">==</span> <span class="s2">"sawah"</span><span class="p">:</span>
+        <span class="n">warna</span> <span class="o">=</span> <span class="s2">"green"</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">warna</span> <span class="o">=</span> <span class="s2">&quot;red&quot;</span>
+        <span class="n">warna</span> <span class="o">=</span> <span class="s2">"red"</span>
 
     <span class="n">folium</span><span class="o">.</span><span class="n">Marker</span><span class="p">(</span>
         <span class="n">location</span><span class="o">=</span><span class="p">[</span>
@@ -956,13 +959,13 @@ Warna marker menunjukkan hasil prediksi:</p>
             <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">x</span>
         <span class="p">],</span>
         <span class="n">popup</span><span class="o">=</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;&lt;b&gt;ID:&lt;/b&gt; </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;br&gt;&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;&lt;b&gt;Aktual:&lt;/b&gt; </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;area&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;br&gt;&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;&lt;b&gt;Prediksi:&lt;/b&gt; </span><span class="si">{</span><span class="n">prediksi</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"&lt;b&gt;ID:&lt;/b&gt; </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'ID'</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;br&gt;"</span>
+            <span class="sa">f</span><span class="s2">"&lt;b&gt;Aktual:&lt;/b&gt; </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'area'</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;br&gt;"</span>
+            <span class="sa">f</span><span class="s2">"&lt;b&gt;Prediksi:&lt;/b&gt; </span><span class="si">{</span><span class="n">prediksi</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">),</span>
         <span class="n">icon</span><span class="o">=</span><span class="n">folium</span><span class="o">.</span><span class="n">Icon</span><span class="p">(</span>
             <span class="n">color</span><span class="o">=</span><span class="n">warna</span><span class="p">,</span>
-            <span class="n">icon</span><span class="o">=</span><span class="s2">&quot;info-sign&quot;</span>
+            <span class="n">icon</span><span class="o">=</span><span class="s2">"info-sign"</span>
         <span class="p">)</span>
     <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
 
@@ -974,14 +977,14 @@ Warna marker menunjukkan hasil prediksi:</p>
 <section id="tahap-14-membuat-tabel-hasil-klasifikasi">
 <h2>Tahap 14 — Membuat Tabel Hasil Klasifikasi<a class="headerlink" href="#tahap-14-membuat-tabel-hasil-klasifikasi" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tabel_klasifikasi</span> <span class="o">=</span> <span class="n">hasil</span><span class="p">[</span>
-    <span class="p">[</span><span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;area&quot;</span><span class="p">,</span> <span class="s2">&quot;prediksi&quot;</span><span class="p">]</span>
+    <span class="p">[</span><span class="s2">"ID"</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">,</span> <span class="s2">"prediksi"</span><span class="p">]</span>
 <span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-<span class="n">tabel_klasifikasi</span><span class="p">[</span><span class="s2">&quot;status&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tabel_klasifikasi</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+<span class="n">tabel_klasifikasi</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="n">tabel_klasifikasi</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
     <span class="k">lambda</span> <span class="n">row</span><span class="p">:</span>
-        <span class="s2">&quot;Benar&quot;</span>
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;prediksi&quot;</span><span class="p">]</span>
-        <span class="k">else</span> <span class="s2">&quot;Salah&quot;</span><span class="p">,</span>
+        <span class="s2">"Benar"</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span> <span class="o">==</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prediksi"</span><span class="p">]</span>
+        <span class="k">else</span> <span class="s2">"Salah"</span><span class="p">,</span>
     <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
 <span class="p">)</span>
 
@@ -1040,14 +1043,14 @@ Warna marker menunjukkan hasil prediksi:</p>
 <section id="tahap-15-menyimpan-hasil-klasifikasi">
 <h2>Tahap 15 — Menyimpan Hasil Klasifikasi<a class="headerlink" href="#tahap-15-menyimpan-hasil-klasifikasi" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tabel_klasifikasi</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span>
-    <span class="s2">&quot;/content/tabel_hasil_klasifikasi_100_titik.xlsx&quot;</span><span class="p">,</span>
+    <span class="s2">"/content/tabel_hasil_klasifikasi_100_titik.xlsx"</span><span class="p">,</span>
     <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">files</span>
 
 <span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span>
-    <span class="s2">&quot;/content/tabel_hasil_klasifikasi_100_titik.xlsx&quot;</span>
+    <span class="s2">"/content/tabel_hasil_klasifikasi_100_titik.xlsx"</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -1057,25 +1060,25 @@ Warna marker menunjukkan hasil prediksi:</p>
 <section id="tahap-16-ringkasan-hasil-klasifikasi">
 <h2>Tahap 16 — Ringkasan Hasil Klasifikasi<a class="headerlink" href="#tahap-16-ringkasan-hasil-klasifikasi" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ringkasan</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">tabel_klasifikasi</span><span class="p">[</span><span class="s2">&quot;status&quot;</span><span class="p">]</span>
+    <span class="n">tabel_klasifikasi</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span>
     <span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
 <span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span>
-    <span class="s2">&quot;Jumlah klasifikasi benar :&quot;</span><span class="p">,</span>
-    <span class="n">ringkasan</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Benar&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="s2">"Jumlah klasifikasi benar :"</span><span class="p">,</span>
+    <span class="n">ringkasan</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Benar"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span>
-    <span class="s2">&quot;Jumlah klasifikasi salah :&quot;</span><span class="p">,</span>
-    <span class="n">ringkasan</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Salah&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="s2">"Jumlah klasifikasi salah :"</span><span class="p">,</span>
+    <span class="n">ringkasan</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Salah"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Jumlah prediksi:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Jumlah prediksi:"</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span>
     <span class="n">tabel_klasifikasi</span><span class="p">[</span>
-        <span class="s2">&quot;prediksi&quot;</span>
+        <span class="s2">"prediksi"</span>
     <span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -1142,6 +1145,15 @@ GeoJSON → Titik Sampel → AOI → Sentinel-2A/TIF → Ekstraksi Band → Rand
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Pengolahan Data Polutan CO, CH₄, NO₂, dan SO₂ di Daerah Guluk-guluk Sumenep Menggunakan Imputasi Polinomial dan Ekstraksi Fitur TSFEL</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="UAS-Catatan_Tahapan_Project_Deteksi_Suara_Kebocoran_Gas%20Fixx.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Catatan Tahapan Pengerjaan Project: Sistem Deteksi Suara Kebocoran Gas/Pipa Berbasis Random Forest dengan Noise Reduction dan Klasifikasi Multikelas</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

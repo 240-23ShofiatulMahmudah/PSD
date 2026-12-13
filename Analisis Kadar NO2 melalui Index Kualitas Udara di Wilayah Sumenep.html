@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -55,7 +55,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -64,6 +64,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Analisis Statistik Dataset Iris Menggunakan PostgreSQL Aiven dan KNIME" href="Analisis%20Statistik%20Dataset%20Iris%20Menggunakan%20PostgreSQL%20Aiven%20dan%20KNIME.html" />
     <link rel="prev" title="Proyek Sains Data - Portfolio Materi" href="intro.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -220,6 +221,12 @@
         </ul>
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Analisis Kadar NO2 melalui Index Kualitas Udara di Wilayah Sumenep</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Analisis%20Statistik%20Dataset%20Iris%20Menggunakan%20PostgreSQL%20Aiven%20dan%20KNIME.html">Analisis Statistik Dataset Iris Menggunakan PostgreSQL Aiven dan KNIME</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANALISIS%20KUALITAS%20UDARA%20MENGGUNAKAN%20TSFEL%2C%20PCA%2C%20DAN%20K-MEANS%20CLUSTERING.html">ANALISIS KUALITAS UDARA MENGGUNAKAN TSFEL, PCA, DAN K-MEANS CLUSTERING</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Pengolahan%20Data%20Polutan%20CO%2C%20CH%E2%82%84%2C%20NO%E2%82%82%2C%20dan%20SO%E2%82%82%20di%20Daerah%20Guluk-guluk%20Sumenep%20Menggunakan%20Imputasi%20Polinomial%20dan%20Ekstraksi%20Fitur%20TSFEL.html">Pengolahan Data Polutan CO, CH₄, NO₂, dan SO₂ di Daerah Guluk-guluk Sumenep Menggunakan Imputasi Polinomial dan Ekstraksi Fitur TSFEL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Klasifikasi%20Sawah%20dan%20Pemukiman%20Menggunakan%20Citra%20Sentinel-2A.html">Klasifikasi Sawah dan Pemukiman Menggunakan Citra Sentinel-2A</a></li>
+<li class="toctree-l1"><a class="reference internal" href="UAS-Catatan_Tahapan_Project_Deteksi_Suara_Kebocoran_Gas%20Fixx.html">Catatan Tahapan Pengerjaan Project: Sistem Deteksi Suara Kebocoran Gas/Pipa Berbasis Random Forest dengan Noise Reduction dan Klasifikasi Multikelas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="UAS-Pemetaan%20%26%20Klasifikasi%20Tutupan%20Lahan%20Provinsi%20Jawa%20Timur.html">Pemetaan &amp; Klasifikasi Tutupan Lahan Provinsi Jawa Timur Menggunakan Citra Satelit Sentinel-2A dan Random Forest</a></li>
 </ul>
 
     </div>
@@ -576,8 +583,8 @@
 </table>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Polygon&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;coordinates&quot;</span><span class="p">:</span> <span class="p">[</span>
+  <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Polygon"</span><span class="p">,</span>
+  <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span>
     <span class="p">[</span>
       <span class="p">[</span><span class="mf">113.608246</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.865082</span><span class="p">],</span>
       <span class="p">[</span><span class="mf">114.11499</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.865082</span><span class="p">],</span>
@@ -618,19 +625,19 @@
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span>
 
 <span class="c1"># Mengubah kolom tanggal</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">&quot;C0/date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;C0/date&quot;</span><span class="p">])</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"C0/date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"C0/date"</span><span class="p">])</span>
 
 <span class="c1"># Mengurutkan berdasarkan tanggal</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;C0/date&quot;</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"C0/date"</span><span class="p">)</span>
 
 <span class="c1"># Menampilkan informasi dataset</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Jumlah data:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tanggal awal:&quot;</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;C0/date&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tanggal akhir:&quot;</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;C0/date&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah data:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Tanggal awal:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"C0/date"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Tanggal akhir:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"C0/date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
 
 <span class="c1"># Statistik NO2</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Statistik NO2:&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;C0/mean&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Statistik NO2:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"C0/mean"</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
 </pre></div>
 </div>
 <p><img alt="image" src="_images/4.png" /></p>
@@ -640,13 +647,13 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;C0/date&quot;</span><span class="p">],</span>
-    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;C0/mean&quot;</span><span class="p">]</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"C0/date"</span><span class="p">],</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"C0/mean"</span><span class="p">]</span>
 <span class="p">)</span>
 
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Perubahan NO₂ di Sumenep&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Tanggal&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;NO₂ (mol/m²)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Perubahan NO₂ di Sumenep"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Tanggal"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"NO₂ (mol/m²)"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
@@ -658,8 +665,8 @@
 <section id="d-buat-grafik-rata-rata-bulanan">
 <h3>d. Buat grafik rata-rata bulanan<a class="headerlink" href="#d-buat-grafik-rata-rata-bulanan" title="Link to this heading">#</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">monthly</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;C0/date&quot;</span><span class="p">)[</span><span class="s2">&quot;C0/mean&quot;</span><span class="p">]</span>
-    <span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;ME&quot;</span><span class="p">)</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"C0/date"</span><span class="p">)[</span><span class="s2">"C0/mean"</span><span class="p">]</span>
+    <span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"ME"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 <span class="p">)</span>
@@ -667,14 +674,14 @@
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">monthly</span><span class="p">[</span><span class="s2">&quot;C0/date&quot;</span><span class="p">],</span>
-    <span class="n">monthly</span><span class="p">[</span><span class="s2">&quot;C0/mean&quot;</span><span class="p">],</span>
-    <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span>
+    <span class="n">monthly</span><span class="p">[</span><span class="s2">"C0/date"</span><span class="p">],</span>
+    <span class="n">monthly</span><span class="p">[</span><span class="s2">"C0/mean"</span><span class="p">],</span>
+    <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span>
 <span class="p">)</span>
 
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Rata-rata Bulanan NO₂ di Sumenep&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Bulan&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;NO₂ (mol/m²)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Rata-rata Bulanan NO₂ di Sumenep"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Bulan"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"NO₂ (mol/m²)"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
@@ -686,11 +693,11 @@
 <section id="e-simpan-hasil-rata-rata-bulanan-sebagai-csv">
 <h3>e. Simpan hasil rata-rata bulanan sebagai CSV<a class="headerlink" href="#e-simpan-hasil-rata-rata-bulanan-sebagai-csv" title="Link to this heading">#</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">monthly</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
-    <span class="s2">&quot;NO2_Sumenep_Bulanan.csv&quot;</span><span class="p">,</span>
+    <span class="s2">"NO2_Sumenep_Bulanan.csv"</span><span class="p">,</span>
     <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;CSV berhasil dibuat.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CSV berhasil dibuat."</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Eksplorasi data dilakukan menggunakan Google Colab dengan Python. Data CSV NO₂ diolah untuk melihat perubahan nilai NO₂ berdasarkan waktu. Analisis dilakukan menggunakan nilai rata-rata NO₂ (C0/mean) dan divisualisasikan dalam bentuk grafik time-series serta rata-rata bulanan.</p>
@@ -718,7 +725,7 @@
 <span class="c1"># Membaca GeoJSON</span>
 <span class="n">file_geojson</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">uploaded_geojson</span><span class="p">))</span>
 
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_geojson</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_geojson</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">geojson_data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 
 <span class="c1"># Membuat peta</span>
@@ -730,8 +737,8 @@
 <span class="c1"># Menambahkan AOI</span>
 <span class="n">folium</span><span class="o">.</span><span class="n">GeoJson</span><span class="p">(</span>
     <span class="n">geojson_data</span><span class="p">,</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;AOI Sumenep&quot;</span><span class="p">,</span>
-    <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;Wilayah Pengamatan Sumenep&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"AOI Sumenep"</span><span class="p">,</span>
+    <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Wilayah Pengamatan Sumenep"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
 
 <span class="n">folium</span><span class="o">.</span><span class="n">LayerControl</span><span class="p">()</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
@@ -744,7 +751,7 @@
 </section>
 <section id="c-simpan-peta">
 <h3>c. Simpan peta<a class="headerlink" href="#c-simpan-peta" title="Link to this heading">#</a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">m</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;Peta_AOI_Sumenep.html&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">m</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"Peta_AOI_Sumenep.html"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>file yang dihasilkan:</p>
@@ -807,7 +814,7 @@
 <section id="a-buat-csv-rata-rata-bulanan">
 <h3>a. Buat CSV rata-rata bulanan<a class="headerlink" href="#a-buat-csv-rata-rata-bulanan" title="Link to this heading">#</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">monthly</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
-    <span class="s2">&quot;NO2_Sumenep_Bulanan.csv&quot;</span><span class="p">,</span>
+    <span class="s2">"NO2_Sumenep_Bulanan.csv"</span><span class="p">,</span>
     <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 </pre></div>
@@ -817,7 +824,7 @@
 <h3>b. Download CSV<a class="headerlink" href="#b-download-csv" title="Link to this heading">#</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">files</span>
 
-<span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">&quot;NO2_Sumenep_Bulanan.csv&quot;</span><span class="p">)</span>
+<span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">"NO2_Sumenep_Bulanan.csv"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>file terunduh:</p>
@@ -869,6 +876,15 @@
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Proyek Sains Data - Portfolio Materi</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="Analisis%20Statistik%20Dataset%20Iris%20Menggunakan%20PostgreSQL%20Aiven%20dan%20KNIME.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Analisis Statistik Dataset Iris Menggunakan PostgreSQL Aiven dan KNIME</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

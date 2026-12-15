@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -55,7 +55,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -66,6 +66,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Klasifikasi Sawah dan Pemukiman Menggunakan Citra Sentinel-2A" href="Klasifikasi%20Sawah%20dan%20Pemukiman%20Menggunakan%20Citra%20Sentinel-2A.html" />
     <link rel="prev" title="ANALISIS KUALITAS UDARA MENGGUNAKAN TSFEL, PCA, DAN K-MEANS CLUSTERING" href="ANALISIS%20KUALITAS%20UDARA%20MENGGUNAKAN%20TSFEL%2C%20PCA%2C%20DAN%20K-MEANS%20CLUSTERING.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -225,6 +226,9 @@
 <li class="toctree-l1"><a class="reference internal" href="Analisis%20Statistik%20Dataset%20Iris%20Menggunakan%20PostgreSQL%20Aiven%20dan%20KNIME.html">Analisis Statistik Dataset Iris Menggunakan PostgreSQL Aiven dan KNIME</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ANALISIS%20KUALITAS%20UDARA%20MENGGUNAKAN%20TSFEL%2C%20PCA%2C%20DAN%20K-MEANS%20CLUSTERING.html">ANALISIS KUALITAS UDARA MENGGUNAKAN TSFEL, PCA, DAN K-MEANS CLUSTERING</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Pengolahan Data Polutan CO, CH₄, NO₂, dan SO₂ di Daerah Guluk-guluk Sumenep Menggunakan Imputasi Polinomial dan Ekstraksi Fitur TSFEL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Klasifikasi%20Sawah%20dan%20Pemukiman%20Menggunakan%20Citra%20Sentinel-2A.html">Klasifikasi Sawah dan Pemukiman Menggunakan Citra Sentinel-2A</a></li>
+<li class="toctree-l1"><a class="reference internal" href="UAS-Catatan_Tahapan_Project_Deteksi_Suara_Kebocoran_Gas%20Fixx.html">Catatan Tahapan Pengerjaan Project: Sistem Deteksi Suara Kebocoran Gas/Pipa Berbasis Random Forest dengan Noise Reduction dan Klasifikasi Multikelas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="UAS-Pemetaan%20%26%20Klasifikasi%20Tutupan%20Lahan%20Provinsi%20Jawa%20Timur.html">Pemetaan &amp; Klasifikasi Tutupan Lahan Provinsi Jawa Timur Menggunakan Citra Satelit Sentinel-2A dan Random Forest</a></li>
 </ul>
 
     </div>
@@ -603,18 +607,18 @@
 <span class="c1"># Polygon wilayah pengamatan</span>
 <span class="n">folium</span><span class="o">.</span><span class="n">Polygon</span><span class="p">(</span>
     <span class="n">locations</span><span class="o">=</span><span class="n">koordinat_aoi</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
     <span class="n">weight</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
     <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">fill_color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span>
+    <span class="n">fill_color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
     <span class="n">fill_opacity</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;Wilayah Pengamatan&quot;</span>
+    <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Wilayah Pengamatan"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
 
 <span class="c1"># Titik pusat pengamatan</span>
 <span class="n">folium</span><span class="o">.</span><span class="n">Marker</span><span class="p">(</span>
     <span class="n">pusat</span><span class="p">,</span>
-    <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;Titik Pengamatan&quot;</span>
+    <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Titik Pengamatan"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
 
 <span class="n">m</span>
@@ -660,9 +664,9 @@ y = ax^2 + bx + c
 </table>
 </div>
 <p>Dalam Python digunakan:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">]</span>
-    <span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;polynomial&quot;</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">"Rata-rata (Mean)"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"Rata-rata (Mean)"</span><span class="p">]</span>
+    <span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"polynomial"</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -853,27 +857,27 @@ y = ax^2 + bx + c
         <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">nama_kolom</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">batas_atas</span><span class="p">)</span>
     <span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-    <span class="n">outlier</span><span class="p">[</span><span class="s2">&quot;Polutan&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">nama_polutan</span>
+    <span class="n">outlier</span><span class="p">[</span><span class="s2">"Polutan"</span><span class="p">]</span> <span class="o">=</span> <span class="n">nama_polutan</span>
 
     <span class="k">return</span> <span class="n">outlier</span><span class="p">[</span>
-        <span class="p">[</span><span class="s2">&quot;Polutan&quot;</span><span class="p">,</span> <span class="s2">&quot;Tanggal&quot;</span><span class="p">,</span> <span class="n">nama_kolom</span><span class="p">]</span>
+        <span class="p">[</span><span class="s2">"Polutan"</span><span class="p">,</span> <span class="s2">"Tanggal"</span><span class="p">,</span> <span class="n">nama_kolom</span><span class="p">]</span>
     <span class="p">]</span>
 
 
 <span class="n">outlier_co</span> <span class="o">=</span> <span class="n">cek_outlier</span><span class="p">(</span>
-    <span class="n">df_co</span><span class="p">,</span> <span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">,</span> <span class="s2">&quot;CO&quot;</span>
+    <span class="n">df_co</span><span class="p">,</span> <span class="s2">"Rata-rata (Mean)"</span><span class="p">,</span> <span class="s2">"CO"</span>
 <span class="p">)</span>
 
 <span class="n">outlier_ch4</span> <span class="o">=</span> <span class="n">cek_outlier</span><span class="p">(</span>
-    <span class="n">df_ch4</span><span class="p">,</span> <span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">,</span> <span class="s2">&quot;CH4&quot;</span>
+    <span class="n">df_ch4</span><span class="p">,</span> <span class="s2">"Rata-rata (Mean)"</span><span class="p">,</span> <span class="s2">"CH4"</span>
 <span class="p">)</span>
 
 <span class="n">outlier_no2</span> <span class="o">=</span> <span class="n">cek_outlier</span><span class="p">(</span>
-    <span class="n">df_no2</span><span class="p">,</span> <span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">,</span> <span class="s2">&quot;NO2&quot;</span>
+    <span class="n">df_no2</span><span class="p">,</span> <span class="s2">"Rata-rata (Mean)"</span><span class="p">,</span> <span class="s2">"NO2"</span>
 <span class="p">)</span>
 
 <span class="n">outlier_so2</span> <span class="o">=</span> <span class="n">cek_outlier</span><span class="p">(</span>
-    <span class="n">df_so2</span><span class="p">,</span> <span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">,</span> <span class="s2">&quot;SO2&quot;</span>
+    <span class="n">df_so2</span><span class="p">,</span> <span class="s2">"Rata-rata (Mean)"</span><span class="p">,</span> <span class="s2">"SO2"</span>
 <span class="p">)</span>
 
 <span class="n">tabel_outlier</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
@@ -891,14 +895,14 @@ y = ax^2 + bx + c
 </div>
 <p>Untuk mendapatkan daftar tanggal saja:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">polutan</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s2">&quot;CO&quot;</span><span class="p">,</span> <span class="n">outlier_co</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">&quot;CH4&quot;</span><span class="p">,</span> <span class="n">outlier_ch4</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">&quot;NO2&quot;</span><span class="p">,</span> <span class="n">outlier_no2</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">&quot;SO2&quot;</span><span class="p">,</span> <span class="n">outlier_so2</span><span class="p">)</span>
+    <span class="p">(</span><span class="s2">"CO"</span><span class="p">,</span> <span class="n">outlier_co</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CH4"</span><span class="p">,</span> <span class="n">outlier_ch4</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"NO2"</span><span class="p">,</span> <span class="n">outlier_no2</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"SO2"</span><span class="p">,</span> <span class="n">outlier_so2</span><span class="p">)</span>
 <span class="p">]:</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;n&quot;</span><span class="p">,</span> <span class="n">polutan</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;Tanggal&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">polutan</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"Tanggal"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 </pre></div>
 </div>
 </section>
@@ -942,27 +946,27 @@ y = ax^2 + bx + c
 
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-    <span class="n">Q1</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
-    <span class="n">Q3</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span>
+    <span class="n">Q1</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Rata-rata (Mean)"</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+    <span class="n">Q3</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Rata-rata (Mean)"</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span>
     <span class="n">IQR</span> <span class="o">=</span> <span class="n">Q3</span> <span class="o">-</span> <span class="n">Q1</span>
 
     <span class="n">lower</span> <span class="o">=</span> <span class="n">Q1</span> <span class="o">-</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">IQR</span>
     <span class="n">upper</span> <span class="o">=</span> <span class="n">Q3</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">IQR</span>
 
     <span class="n">kondisi_outlier</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">lower</span><span class="p">)</span> <span class="o">|</span>
-        <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">upper</span><span class="p">)</span>
+        <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Rata-rata (Mean)"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">lower</span><span class="p">)</span> <span class="o">|</span>
+        <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Rata-rata (Mean)"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">upper</span><span class="p">)</span>
     <span class="p">)</span>
 
     <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
         <span class="n">kondisi_outlier</span><span class="p">,</span>
-        <span class="s2">&quot;Rata-rata (Mean)&quot;</span>
+        <span class="s2">"Rata-rata (Mean)"</span>
     <span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
 
-    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Rata-rata (Mean)&quot;</span><span class="p">]</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"Rata-rata (Mean)"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"Rata-rata (Mean)"</span><span class="p">]</span>
         <span class="o">.</span><span class="n">interpolate</span><span class="p">(</span>
-            <span class="n">method</span><span class="o">=</span><span class="s2">&quot;polynomial&quot;</span><span class="p">,</span>
+            <span class="n">method</span><span class="o">=</span><span class="s2">"polynomial"</span><span class="p">,</span>
             <span class="n">order</span><span class="o">=</span><span class="mi">2</span>
         <span class="p">)</span>
         <span class="o">.</span><span class="n">bfill</span><span class="p">()</span>
@@ -1006,18 +1010,18 @@ Dengan empat polutan:</p>
 </div>
 <p>Contoh membaca data:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df_co</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span>
-    <span class="s2">&quot;CO_clean_polynomial.xlsx&quot;</span>
+    <span class="s2">"CO_clean_polynomial.xlsx"</span>
 <span class="p">)</span>
 
 <span class="n">data_co</span> <span class="o">=</span> <span class="n">df_co</span><span class="p">[</span>
-    <span class="s2">&quot;Rata-rata (Mean)&quot;</span>
+    <span class="s2">"Rata-rata (Mean)"</span>
 <span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Pengecekan:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Jumlah data:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data_co</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;NaN:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">data_co</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Inf:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">data_co</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah data:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data_co</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NaN:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">data_co</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Inf:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">data_co</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </pre></div>
 </div>
 <p>Target:</p>
@@ -1038,8 +1042,8 @@ Inf: 0
 <span class="p">):</span>
     <span class="n">detail</span> <span class="o">=</span> <span class="n">cfg</span><span class="p">[</span><span class="n">domain</span><span class="p">][</span><span class="n">nama_tsfel</span><span class="p">]</span>
 
-    <span class="n">fungsi</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">detail</span><span class="p">[</span><span class="s2">&quot;function&quot;</span><span class="p">])</span>
-    <span class="n">parameter</span> <span class="o">=</span> <span class="n">detail</span><span class="p">[</span><span class="s2">&quot;parameters&quot;</span><span class="p">]</span>
+    <span class="n">fungsi</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">detail</span><span class="p">[</span><span class="s2">"function"</span><span class="p">])</span>
+    <span class="n">parameter</span> <span class="o">=</span> <span class="n">detail</span><span class="p">[</span><span class="s2">"parameters"</span><span class="p">]</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parameter</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="n">nilai</span> <span class="o">=</span> <span class="n">fungsi</span><span class="p">(</span>
@@ -1050,7 +1054,7 @@ Inf: 0
         <span class="n">nilai</span> <span class="o">=</span> <span class="n">fungsi</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">nilai</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-        <span class="n">nilai</span> <span class="o">=</span> <span class="n">nilai</span><span class="p">[</span><span class="s2">&quot;values&quot;</span><span class="p">]</span>
+        <span class="n">nilai</span> <span class="o">=</span> <span class="n">nilai</span><span class="p">[</span><span class="s2">"values"</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="nb">float</span><span class="p">(</span>
         <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span>
@@ -1065,24 +1069,24 @@ Inf: 0
 <p>Contoh penggunaan:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hasil_co</span> <span class="o">=</span> <span class="p">{}</span>
 
-<span class="n">hasil_co</span><span class="p">[</span><span class="s2">&quot;f1_abs_energy&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ambil_fitur</span><span class="p">(</span>
+<span class="n">hasil_co</span><span class="p">[</span><span class="s2">"f1_abs_energy"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ambil_fitur</span><span class="p">(</span>
     <span class="n">cfg</span><span class="p">,</span>
-    <span class="s2">&quot;statistical&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Absolute energy&quot;</span><span class="p">,</span>
+    <span class="s2">"statistical"</span><span class="p">,</span>
+    <span class="s2">"Absolute energy"</span><span class="p">,</span>
     <span class="n">data_co</span>
 <span class="p">)</span>
 
-<span class="n">hasil_co</span><span class="p">[</span><span class="s2">&quot;f2_auc&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ambil_fitur</span><span class="p">(</span>
+<span class="n">hasil_co</span><span class="p">[</span><span class="s2">"f2_auc"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ambil_fitur</span><span class="p">(</span>
     <span class="n">cfg</span><span class="p">,</span>
-    <span class="s2">&quot;temporal&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Area under the curve&quot;</span><span class="p">,</span>
+    <span class="s2">"temporal"</span><span class="p">,</span>
+    <span class="s2">"Area under the curve"</span><span class="p">,</span>
     <span class="n">data_co</span>
 <span class="p">)</span>
 
-<span class="n">hasil_co</span><span class="p">[</span><span class="s2">&quot;f3_autocorr&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ambil_fitur</span><span class="p">(</span>
+<span class="n">hasil_co</span><span class="p">[</span><span class="s2">"f3_autocorr"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ambil_fitur</span><span class="p">(</span>
     <span class="n">cfg</span><span class="p">,</span>
-    <span class="s2">&quot;temporal&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Autocorrelation&quot;</span><span class="p">,</span>
+    <span class="s2">"temporal"</span><span class="p">,</span>
+    <span class="s2">"Autocorrelation"</span><span class="p">,</span>
     <span class="n">data_co</span>
 <span class="p">)</span>
 </pre></div>
@@ -1097,10 +1101,10 @@ Inf: 0
     <span class="n">columns</span><span class="o">=</span><span class="n">nama_fitur_68</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Jumlah fitur:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">hasil_co</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Jumlah baris:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">hasil_co</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah fitur:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">hasil_co</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jumlah baris:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">hasil_co</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span>
-    <span class="s2">&quot;Jumlah NaN:&quot;</span><span class="p">,</span>
+    <span class="s2">"Jumlah NaN:"</span><span class="p">,</span>
     <span class="n">hasil_co</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -1642,6 +1646,15 @@ SO2 - auc
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">ANALISIS KUALITAS UDARA MENGGUNAKAN TSFEL, PCA, DAN K-MEANS CLUSTERING</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="Klasifikasi%20Sawah%20dan%20Pemukiman%20Menggunakan%20Citra%20Sentinel-2A.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Klasifikasi Sawah dan Pemukiman Menggunakan Citra Sentinel-2A</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

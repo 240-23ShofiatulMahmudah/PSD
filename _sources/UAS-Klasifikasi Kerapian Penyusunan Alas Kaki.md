@@ -3,14 +3,9 @@ title: UAS-Klasifikasi Kerapian Penyusunan Alas Kaki
 
 ---
 
----
-title: UAS-Klasifikasi Kerapian Penyusunan Alas Kaki
-
----
 
 
-
-# Klasifikasi Kerapian Alas Kaki
+# UAS-Klasifikasi Kerapian Alas Kaki
 
 ## Latar belakang dan permasalahan
 

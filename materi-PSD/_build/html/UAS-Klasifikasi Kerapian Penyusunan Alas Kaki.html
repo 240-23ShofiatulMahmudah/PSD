@@ -493,8 +493,8 @@
 <section id="latar-belakang-dan-permasalahan">
 <h2>Latar belakang dan permasalahan<a class="headerlink" href="#latar-belakang-dan-permasalahan" title="Link to this heading">#</a></h2>
 <p>Alas kaki yang diletakkan di depan ruangan sering tersusun tidak teratur. Menilai kerapiannya secara manual memakan waktu dan bersifat subjektif. Proyek ini menguji apakah foto area alas kaki dapat dinilai otomatis oleh komputer sebagai Rapi atau Berantakan, menggunakan ekstraksi fitur citra klasik dan Machine Learning (tanpa deep learning).</p>
-<p><img alt="image alt" src="GAMBAR1.jpg" /></p>
-<p><img alt="image alt" src="GAMBAR2.jpg" /></p>
+<p><img alt="image alt" src="_images/GAMBAR1.jpg" /></p>
+<p><img alt="image alt" src="_images/GAMBAR2.jpg" /></p>
 </section>
 <section id="tujuan-dan-dua-kelas">
 <h2>Tujuan dan dua kelas<a class="headerlink" href="#tujuan-dan-dua-kelas" title="Link to this heading">#</a></h2>
@@ -615,7 +615,7 @@
 <section id="karakteristik-data">
 <h2>Karakteristik data<a class="headerlink" href="#karakteristik-data" title="Link to this heading">#</a></h2>
 <p>Foto umumnya berasal dari kamera ponsel, dengan resolusi dan orientasi beragam, di area rak sepatu di depan pintu, dengan pencahayaan yang berbeda ada sinar matahari dan bayangan. Variasi ini membuat tugas tidak mudah.</p>
-<p><img alt="image alt" src="GAMBAR3.png" /></p>
+<p><img alt="image alt" src="_images/GAMBAR3.png" /></p>
 </section>
 <section id="pemeriksaan-rusak-dan-duplikat">
 <h2>Pemeriksaan rusak dan duplikat<a class="headerlink" href="#pemeriksaan-rusak-dan-duplikat" title="Link to this heading">#</a></h2>
@@ -675,7 +675,7 @@
 </tbody>
 </table>
 </div>
-<p><img alt="image alt" src="GAMBAR4.png" /></p>
+<p><img alt="image alt" src="_images/GAMBAR4.png" /></p>
 <p>Hasil preprocessing dua bentuk: <code class="docutils literal notranslate"><span class="pre">gray</span></code> (uint8, untuk GLCM/statistik) dan <code class="docutils literal notranslate"><span class="pre">rgb_norm</span></code> (float 0–1, untuk fitur warna dan HOG).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_image_rgb</span><span class="p">,</span> <span class="n">preprocess_image</span>
 
@@ -945,7 +945,7 @@
 </table>
 </div>
 <p><strong>Accuracy = 0,738 (73,8%)</strong>, yaitu 31 dari 42 gambar benar.</p>
-<p><img alt="image alt" src="GAMBAR5.png" /></p>
+<p><img alt="image alt" src="_images/GAMBAR5.png" /></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p></p></th>
@@ -965,7 +965,7 @@
 </tbody>
 </table>
 </div>
-<p><img alt="image alt" src="GAMBAR6.png" /></p>
+<p><img alt="image alt" src="_images/GAMBAR6.png" /></p>
 </section>
 <section id="interpretasi">
 <h2>Interpretasi<a class="headerlink" href="#interpretasi" title="Link to this heading">#</a></h2>
@@ -1010,7 +1010,7 @@
 <section id="integrasi-esp32-cam">
 <h2>Integrasi ESP32-CAM<a class="headerlink" href="#integrasi-esp32-cam" title="Link to this heading">#</a></h2>
 <p>ESP32-CAM bertugas <strong>hanya mengambil foto</strong> dan mengirimnya lewat Wi-Fi (<code class="docutils literal notranslate"><span class="pre">/capture</span></code>); klasifikasi tetap dilakukan di laptop oleh model yang sama. Tersedia firmware (<code class="docutils literal notranslate"><span class="pre">ShoeSense_CAM.ino</span></code>, untuk board AI-Thinker) dan klien Python di aplikasi.</p>
-<p><img alt="image alt" src="GAMBAR7.png" /></p>
+<p><img alt="image alt" src="_images/GAMBAR7.png" /></p>
 </section>
 </section>
 

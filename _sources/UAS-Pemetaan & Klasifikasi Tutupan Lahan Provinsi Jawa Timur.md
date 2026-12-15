@@ -1,9 +1,9 @@
 ---
-title: Pemetaan & Klasifikasi Tutupan Lahan Provinsi Jawa Timur (Sentinel-2A Band 8A–11–4)
+title: UAS-Pemetaan & Klasifikasi Tutupan Lahan Provinsi Jawa Timur (Sentinel-2A Band 8A–11–4)
 
 ---
 
-# Pemetaan & Klasifikasi Tutupan Lahan Provinsi Jawa Timur Menggunakan Citra Satelit Sentinel-2A dan Random Forest
+# UAS-Pemetaan & Klasifikasi Tutupan Lahan Provinsi Jawa Timur Menggunakan Citra Satelit Sentinel-2A dan Random Forest
 
 ## 1. Business Understanding
 

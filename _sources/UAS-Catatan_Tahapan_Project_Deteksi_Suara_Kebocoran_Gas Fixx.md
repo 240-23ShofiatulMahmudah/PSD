@@ -1,9 +1,9 @@
 ---
-title: Catatan_Tahapan_Project_Deteksi_Suara_Kebocoran_Gas (2).md
+title: UAS-Catatan_Tahapan_Project_Deteksi_Suara_Kebocoran_Gas (2).md
 
 ---
 
-# Catatan Tahapan Pengerjaan Project: Sistem Deteksi Suara Kebocoran Gas/Pipa Berbasis Random Forest dengan Noise Reduction dan Klasifikasi Multikelas
+# UAS-Sistem Deteksi Suara Kebocoran Gas/Pipa Berbasis Random Forest dengan Noise Reduction dan Klasifikasi Multikelas
 
 Sumber: notebook *Deteksi Suara.ipynb* (Google Colab), hasil audit artefak proyek, dan paket aplikasi web `deteksi_suara_siap_deploy_kelompok_7.zip`. Grafik ada di Lampiran A (Gambar 1–9) dan struktur folder proyek di Lampiran B.
 
